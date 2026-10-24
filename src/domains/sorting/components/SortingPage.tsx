@@ -398,9 +398,14 @@ export function SortingPage() {
       )}
 
       {raceMode ? (
-        <Narration tag={`${Math.round(racePct * 100)}%`}>{raceVerdict}</Narration>
+        <Narration muted={playing} tag={`${Math.round(racePct * 100)}%`}>
+          {raceVerdict}
+        </Narration>
       ) : (
-        <Narration tag={playerA.frame.cursor >= 0 ? `Step ${playerA.frame.cursor + 1}` : 'Ready'}>
+        <Narration
+          muted={playing}
+          tag={playerA.frame.cursor >= 0 ? `Step ${playerA.frame.cursor + 1}` : 'Ready'}
+        >
           {narrateSortStep(playerA.currentStep, playerA.frame.state)}
         </Narration>
       )}

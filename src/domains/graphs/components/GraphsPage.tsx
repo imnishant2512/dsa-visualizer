@@ -315,6 +315,7 @@ export function GraphsPage() {
       {violationText && <p className={styles.withdrawn}>{violationText}</p>}
 
       <Narration
+        muted={playing}
         tag={graph.active && graph.frame.cursor >= 0 ? `Step ${graph.frame.cursor + 1}` : 'Ready'}
       >
         {narrateGraphStep(graph.currentStep, state)}

@@ -12,6 +12,8 @@ export interface NarrationProps {
    * failures in the same blue note as successes.
    */
   tone?: 'neutral' | 'refusal';
+  /** While true, the region stops announcing. Set it from the page's `playing` state. */
+  muted?: boolean;
 }
 
 /**
@@ -23,16 +25,20 @@ export interface NarrationProps {
  * and indices, and several domains already built `note` strings — it was only
  * never rendered as text.
  *
- * `aria-live="polite"` rather than `assertive`: at 60ms a step an assertive
- * region would interrupt itself continuously and say nothing useful. Polite
- * announces when the reader is idle, which during playback means roughly one
- * sentence per pause — which is the useful rate.
+ * The region is `polite` while the run is still, and switched `off` while it
+ * plays. During playback the sentence changes on every step, up to ~80 times a
+ * second at the fastest preset, and a live region that fast either queues a
+ * backlog of stale sentences or drops most of them: the listener hears noise,
+ * not the step they stopped on. Muted during playback, the region speaks once
+ * the run pauses, finishes or is stepped by hand, which is when the sentence
+ * describes where the reader actually is. (The landing page's hero demo
+ * avoids the problem the same way, by not being a live region at all.)
  */
-export function Narration({ tag, children, tone = 'neutral' }: NarrationProps) {
+export function Narration({ tag, children, tone = 'neutral', muted = false }: NarrationProps) {
   return (
     <div
       className={`${styles.line} ${tone === 'refusal' ? styles.refusal : ''}`}
-      aria-live="polite"
+      aria-live={muted ? 'off' : 'polite'}
     >
       <span className={styles.tag}>{tag}</span>
       <span className={styles.text}>{children}</span>

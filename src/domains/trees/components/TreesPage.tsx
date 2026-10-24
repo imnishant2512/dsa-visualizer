@@ -227,6 +227,7 @@ export function TreesPage() {
         operation runs.
       */}
       <Narration
+        muted={playing}
         tag={
           controller.active && controller.frame.cursor >= 0
             ? `Step ${controller.frame.cursor + 1}`

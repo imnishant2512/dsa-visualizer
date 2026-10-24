@@ -305,7 +305,10 @@ export function PathfindingPage() {
         </div>
       )}
 
-      <Narration tag={player.frame.cursor >= 0 ? `Step ${player.frame.cursor + 1}` : 'Ready'}>
+      <Narration
+        muted={playing}
+        tag={player.frame.cursor >= 0 ? `Step ${player.frame.cursor + 1}` : 'Ready'}
+      >
         {narratePathStep(player.currentStep, state)}
       </Narration>
 

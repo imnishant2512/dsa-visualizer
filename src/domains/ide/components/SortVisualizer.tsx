@@ -335,6 +335,7 @@ export function SortVisualizer() {
         />
 
         <Narration
+          muted={playing}
           tag={
             recording.status === 'failed'
               ? 'Error'

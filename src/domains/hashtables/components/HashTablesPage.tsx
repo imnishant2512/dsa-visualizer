@@ -316,6 +316,7 @@ export function HashTablesPage() {
         in the same muted blue as everything else.
       */}
       <Narration
+        muted={playing}
         tag={table.active ? `Step ${Math.max(0, table.frame.cursor + 1)}` : 'Ready'}
         tone={state.note ? 'refusal' : 'neutral'}
       >

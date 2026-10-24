@@ -239,6 +239,7 @@ export function LinearPage() {
         not the same kind of message as a report of one that did.
       */}
       <Narration
+        muted={playing}
         tag={controller.active ? `Step ${Math.max(0, controller.frame.cursor + 1)}` : 'Ready'}
         tone={controller.displayState.note ? 'refusal' : 'neutral'}
       >

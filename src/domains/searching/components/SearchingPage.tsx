@@ -287,7 +287,10 @@ export function SearchingPage() {
         stepKinds={stepKinds}
       />
 
-      <Narration tag={player.frame.cursor >= 0 ? `Step ${player.frame.cursor + 1}` : 'Ready'}>
+      <Narration
+        muted={playing}
+        tag={player.frame.cursor >= 0 ? `Step ${player.frame.cursor + 1}` : 'Ready'}
+      >
         {narrateSearchStep(player.currentStep, state, target)}
       </Narration>
 
