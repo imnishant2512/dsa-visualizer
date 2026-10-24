@@ -91,7 +91,6 @@
 
 .collisionTag {
   padding: 1px 7px;
-  border-radius: 999px;
   background: rgba(213, 94, 0, 0.16);
   color: var(--v-swap);
   font-size: 10px;

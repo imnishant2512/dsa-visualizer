@@ -7,7 +7,7 @@
   min-height: 220px;
   padding: 8px;
   background: var(--bg-sunken);
-  border: 1px solid var(--border);
+  border: 2px solid var(--rule);
   border-radius: var(--radius);
   overflow: hidden;
 }
@@ -19,7 +19,6 @@
   flex-direction: column;
   justify-content: flex-end;
   align-items: center;
-  border-radius: 2px 2px 0 0;
 }
 
 .inRange {
@@ -37,7 +36,6 @@
 .bar {
   width: 100%;
   flex: 1 1 auto;
-  border-radius: 2px 2px 0 0;
   background: var(--v-idle);
   transition: background-color 0.08s linear;
 }
