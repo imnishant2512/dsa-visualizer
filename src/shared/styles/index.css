@@ -50,7 +50,17 @@ button {
   background: none;
   border: 2px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  padding: 6px 12px;
+  /*
+   * 44px is the hit-target floor for every button that does not set its own
+   * size. Type follows the design's control label: small, heavy, uppercase.
+   */
+  min-height: 44px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-align: left;
   cursor: pointer;
   transition:
     background 0.12s ease,

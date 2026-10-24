@@ -60,7 +60,15 @@
   color: var(--text);
 }
 
+/*
+ * A text link styled as a button. The hit area is the 44px floor; the
+ * underline is a text decoration rather than a bottom border, so it stays
+ * tight under the word instead of dropping to the foot of the box.
+ */
 .edit {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-family: inherit;
   font-size: 12px;
   font-weight: 800;
@@ -69,15 +77,15 @@
   color: var(--accent-soft);
   background: none;
   border: none;
-  border-bottom: 2px solid var(--accent);
-  padding: 2px 0;
+  text-decoration: underline 2px var(--accent);
+  text-underline-offset: 4px;
+  padding: 0;
   cursor: pointer;
   white-space: nowrap;
 }
 
 .edit:hover:not(:disabled) {
   color: var(--text);
-  border-color: var(--accent);
 }
 
 .transport {
@@ -86,11 +94,16 @@
   gap: 8px;
 }
 
-/* 40x40 is the icon-button floor; the play button is 40 tall by 118 wide. */
+/*
+ * 40x40 is the icon-button floor; the play button is 40 tall by 118 wide.
+ * These sit adjacent in one group, so they opt out of the 44px button floor.
+ */
 .icon {
   width: 40px;
   height: 40px;
+  min-height: 0;
   padding: 0;
+  text-align: center;
   font-size: 15px;
   font-weight: 800;
   color: var(--text);
@@ -110,6 +123,7 @@
 .play {
   min-width: 118px;
   height: 40px;
+  min-height: 0;
   padding: 0 16px;
   font-size: 14px;
   font-weight: 800;
@@ -148,6 +162,8 @@
   font-size: 12px;
   font-weight: 800;
   padding: 7px 10px;
+  /* Grouped with its neighbours into one control; exempt from the 44px floor. */
+  min-height: 0;
   background: none;
   color: var(--text-muted);
   border: 2px solid var(--border-strong);

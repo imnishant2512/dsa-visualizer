@@ -49,7 +49,11 @@
   color: var(--accent-soft);
 }
 
+/* A text link styled as a button; see RunBar's .edit for the underline. */
 .change {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-family: inherit;
   font-size: 12px;
   font-weight: 800;
@@ -58,15 +62,15 @@
   color: var(--accent-soft);
   background: none;
   border: none;
-  border-bottom: 2px solid var(--accent);
-  padding: 2px 0;
+  text-decoration: underline 2px var(--accent);
+  text-underline-offset: 4px;
+  padding: 0;
   cursor: pointer;
   white-space: nowrap;
 }
 
 .change:hover:not(:disabled) {
   color: var(--text);
-  border-color: var(--accent);
 }
 
 /*
@@ -107,6 +111,9 @@
   margin-top: 7px;
   padding: 9px 10px;
   text-align: left;
+  /* Algorithm names and Big-O carry meaning in their case: O(n) is not O(N). */
+  text-transform: none;
+  letter-spacing: normal;
   font-family: inherit;
   background: none;
   border: 2px solid rgba(243, 242, 242, 0.28);
