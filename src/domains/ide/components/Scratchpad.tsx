@@ -4,6 +4,7 @@ import { SUPPORTED_LANGUAGES, type LanguageId } from '../languageConfig';
 import { executeJavaScript, type ExecutionResult } from '../executors/browserExecutor';
 import { executeWandbox } from '../executors/wandboxExecutor';
 import { parseDiagnostics } from '../diagnostics';
+import { MONACO_THEME } from '../monacoTheme';
 import css from './Scratchpad.module.css';
 
 const STORAGE_KEY = 'dsa-visualizer:ide-code';
@@ -217,11 +218,13 @@ export function Scratchpad() {
 
       <div className={css.workspace}>
         <div className={css.editorSection}>
-          <div className={css.header}>{langConfig.filename}</div>
+          <div className={css.header}>
+            <span className={css.filename}>{langConfig.filename}</span>
+          </div>
           <Editor
             height="100%"
             language={langConfig.monacoLanguage}
-            theme="vs-dark"
+            theme={MONACO_THEME}
             path={langConfig.filename}
             value={currentCode}
             onChange={(value) => setCodes((prev) => ({ ...prev, [language]: value ?? '' }))}
