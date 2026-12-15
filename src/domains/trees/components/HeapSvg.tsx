@@ -5,14 +5,20 @@ import styles from './TreeSvg.module.css';
 
 interface HeapSvgProps {
   state: HeapState;
+  /** Min-heap when true, max-heap when false, as the page's toggle says. */
+  min: boolean;
   currentStep: HeapStep | null;
 }
 
 const WIDTH = 760;
 
 /** A heap is stored as an array; this draws the complete tree that array implies. */
-export function HeapSvg({ state, currentStep }: HeapSvgProps) {
+export function HeapSvg({ state, currentStep, min }: HeapSvgProps) {
   const layout = layoutHeap(state.items.length, WIDTH);
+  const size = state.items.length;
+  const label =
+    `${min ? 'Min' : 'Max'}-heap with ${size} element${size === 1 ? '' : 's'}` +
+    (size > 0 ? `; root ${state.items[0]}` : '');
 
   /*
    * The tree and the array are the same object, and the arithmetic joining
@@ -68,7 +74,7 @@ export function HeapSvg({ state, currentStep }: HeapSvgProps) {
         width={WIDTH}
         height={Math.max(layout.height, 120)}
         role="img"
-        aria-label="Heap diagram"
+        aria-label={label}
       >
         {layout.positions.map((pos, index) => {
           if (index === 0) return null;

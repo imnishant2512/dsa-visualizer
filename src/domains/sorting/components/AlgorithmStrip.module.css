@@ -35,6 +35,7 @@
 
 .family {
   padding: 3px 9px;
+  /* A light tag fill. No surface token sits here: --hairline is a divider. */
   background: rgba(243, 242, 242, 0.12);
   font-size: 12px;
   font-weight: 800;
@@ -116,13 +117,13 @@
   letter-spacing: normal;
   font-family: inherit;
   background: none;
-  border: 2px solid rgba(243, 242, 242, 0.28);
-  color: rgba(243, 242, 242, 0.86);
+  border: 2px solid var(--rule);
+  color: var(--text-muted);
   cursor: pointer;
 }
 
 .chip:hover:not(:disabled) {
-  border-color: rgba(243, 242, 242, 0.7);
+  border-color: var(--text-muted);
   color: var(--text);
 }
 
@@ -143,10 +144,14 @@
   font-family: var(--mono);
   font-size: 12px;
   font-weight: 600;
-  color: rgba(243, 242, 242, 0.55);
+  color: var(--text-faint);
   white-space: nowrap;
 }
 
+/*
+ * Not --text-muted: at 0.72 over the --accent-fill chip the 12px Big-O measures
+ * about 4.2:1, under AA. At 0.85 it is about 5.2:1.
+ */
 .chipOn .chipBigO {
   color: rgba(243, 242, 242, 0.85);
 }

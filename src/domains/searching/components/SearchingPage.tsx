@@ -317,7 +317,6 @@ export function SearchingPage() {
             stats={player.frame.stats}
             labels={STAT_LABELS}
             complexity={def.complexity}
-            note={state.note}
             footer={
               <div className={styles.window}>
                 <span>

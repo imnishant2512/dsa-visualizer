@@ -308,9 +308,10 @@ export function TreesPage() {
             </label>
           )}
           {isHeap ? (
-            <HeapSvg state={heap.displayState} currentStep={heap.currentStep} />
+            <HeapSvg state={heap.displayState} currentStep={heap.currentStep} min={minHeap} />
           ) : (
             <TreeSvg
+              modeLabel={MODES.find((m) => m.id === mode)?.label ?? 'Tree'}
               state={tree.displayState}
               currentStep={tree.currentStep}
               // AVL is the mode where the balance factor is the thing driving
