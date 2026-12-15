@@ -102,13 +102,28 @@ export function executeJavaScript(code: string, stdin: string): Promise<Executio
     });
   }
 
+  /*
+   * `runUserCode` catches everything the user's code throws, so an error
+   * reaching this wrapper means the *compiled* sandbox is broken, typically a
+   * bundler helper (`__name`, `__spreadValues`) the stringified function
+   * references but the worker never defines. That is reported as a build
+   * error, not dressed up as the program's stderr or left to the timeout.
+   * e2e/ide.spec.ts runs both workers against the production build.
+   */
   const source = `
     self.onmessage = function (event) {
-      var run = ${runUserCode.toString()};
       try {
+        var run = ${runUserCode.toString()};
         self.postMessage(run(event.data.code, event.data.stdin));
       } catch (err) {
-        self.postMessage({ stdout: '', stderr: String(err) });
+        var message = err && err.message ? err.message : String(err);
+        self.postMessage({
+          stdout: '',
+          stderr: '',
+          error: err && err.name === 'ReferenceError'
+            ? 'Sandbox build error: ' + message
+            : 'The sandbox failed: ' + message,
+        });
       }
     };
   `;
@@ -137,8 +152,10 @@ export function executeJavaScript(code: string, stdin: string): Promise<Executio
       JS_TIMEOUT_MS,
     );
 
-    worker.onmessage = (event: MessageEvent<{ stdout: string; stderr: string }>) =>
-      finish({ ...event.data, exitCode: event.data.stderr ? 1 : 0 });
+    worker.onmessage = (event: MessageEvent<{ stdout: string; stderr: string; error?: string }>) =>
+      finish(
+        event.data.error ? event.data : { ...event.data, exitCode: event.data.stderr ? 1 : 0 },
+      );
 
     worker.onerror = (event) =>
       finish({
