@@ -7,12 +7,22 @@ import type { SearchState, SearchStep } from './types';
  * bar chart shows worst: a window shrinking by half is a dozen bars dimming at
  * once with nothing saying why. Each sentence says what was read and what it
  * ruled out.
+ *
+ * A note such as jump search's "block size = 5" is standing context, so after
+ * the step that sets it, it rides along on every sentence while it applies.
+ * Notes used to sit in the stats panel instead, the only domain where they
+ * appeared somewhere other than this line.
  */
 export function narrateSearchStep(
   step: SearchStep | null,
   state: SearchState,
   target: number,
 ): string {
+  const sentence = describe(step, state, target);
+  return state.note && step && step.kind !== 'note' ? `${sentence} (${state.note})` : sentence;
+}
+
+function describe(step: SearchStep | null, state: SearchState, target: number): string {
   const n = state.values.length;
   if (!step) {
     return `Looking for ${target} in ${n} ascending values. Press play, or step through one probe at a time.`;

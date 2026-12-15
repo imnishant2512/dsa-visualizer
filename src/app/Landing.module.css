@@ -208,12 +208,13 @@
  * A deeper vermillion than --accent. The prototype set this band in #ec3013,
  * where the 14px body copy measures about 3.8:1 — under the AA line for body
  * text, in a redesign whose first act was lifting every label that failed it.
- * This shade keeps the band unmistakably the accent at roughly 6:1.
+ * This shade, --accent-fill-hover, keeps the band unmistakably the accent at
+ * roughly 6:1.
  */
 .pillars {
   margin-top: 12px;
   padding: 40px;
-  background: #b3200a;
+  background: var(--accent-fill-hover);
 }
 
 .pillarsLabel {

@@ -91,6 +91,11 @@
    */
   --v-excluded: rgba(243, 242, 242, 0.13);
 
+  /* Pathfinding grid: an open cell, a shade above the chart well it sits in. */
+  --grid-empty: #262322;
+  /* Pathfinding grid: a wall, light enough to read as solid against open cells. */
+  --grid-wall: #5a5350;
+
   /* Shape — nothing is rounded. */
   --radius: 0;
   --radius-sm: 0;

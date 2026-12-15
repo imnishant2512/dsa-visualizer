@@ -15,6 +15,19 @@ async function openWithDraft(page: import('@playwright/test').Page, code: string
   await page.reload();
 }
 
+const SCRATCH_KEY = 'dsa-visualizer:ide-code';
+
+/** Loads the scratchpad with a given JavaScript draft. */
+async function openScratchpadWith(page: import('@playwright/test').Page, code: string) {
+  await page.goto('/ide');
+  await page.evaluate(([key, value]) => localStorage.setItem(key, value), [
+    SCRATCH_KEY,
+    JSON.stringify({ javascript: code }),
+  ] as const);
+  await page.reload();
+  await page.getByRole('tab', { name: 'Scratchpad' }).click();
+}
+
 test.describe('code IDE', () => {
   test('renders the bundled editor, served from this site rather than a CDN', async ({ page }) => {
     const external: string[] = [];
@@ -78,6 +91,29 @@ test.describe('code IDE', () => {
     await expect(page.getByText(/Nothing is uploaded/)).toBeVisible();
     await page.getByRole('button', { name: 'Run', exact: true }).click();
     await expect(page.getByRole('status')).toContainText('Hello, World!', { timeout: 15_000 });
+  });
+
+  /*
+   * The two sandbox workers are built from `fn.toString()`. jsdom has no
+   * Worker, so only these tests prove the *bundled* functions still run inside
+   * a real worker: if the bundler ever injected a helper into their bodies,
+   * this is where it would show.
+   */
+  test('runs scratchpad code in the bundled worker', async ({ page }) => {
+    await openScratchpadWith(page, 'console.log([1, 2, 3].map((x) => x * 2));');
+    await page.getByRole('button', { name: 'Run', exact: true }).click();
+    await expect(page.getByRole('status')).toHaveText('[2,4,6]', { timeout: 15_000 });
+  });
+
+  test('stops a scratchpad loop after 5s, and the tab stays live', async ({ page }) => {
+    await openScratchpadWith(page, 'while (true) {}');
+    await page.getByRole('button', { name: 'Run', exact: true }).click();
+    const started = Date.now();
+    await page.evaluate(() => 1 + 1);
+    expect(Date.now() - started).toBeLessThan(1_000);
+    await expect(page.getByRole('status')).toContainText('Timed out after 5s', {
+      timeout: 12_000,
+    });
   });
 
   test('names wandbox before any code leaves the browser', async ({ page }) => {

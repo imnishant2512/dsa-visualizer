@@ -63,6 +63,12 @@ export function GraphSvg({
   onEdgeClick,
 }: GraphSvgProps) {
   const svgRef = useRef<SVGSVGElement>(null);
+  const nodeCount = Object.keys(state.nodes).length;
+  const edgeCount = Object.keys(state.edges).length;
+  const nameOf = (id: string | null) => (id ? (state.nodes[id]?.label ?? 'none') : 'none');
+  const label =
+    `Graph with ${nodeCount} node${nodeCount === 1 ? '' : 's'} and ${edgeCount} edge${edgeCount === 1 ? '' : 's'}; ` +
+    `start ${nameOf(startId)}, goal ${nameOf(endId)}`;
   /*
    * A drag in progress is local and uncommitted: the node follows the pointer
    * and its edges follow the node, but nothing enters the history until the
@@ -150,7 +156,7 @@ export function GraphSvg({
         viewBox={`0 0 ${width} ${height}`}
         className={styles.svg}
         role="img"
-        aria-label="Graph"
+        aria-label={label}
       >
         <rect
           x={0}

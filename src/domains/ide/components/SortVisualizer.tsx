@@ -24,6 +24,7 @@ import {
   type SortStep,
 } from '../../sorting/types';
 import { SORT_TEMPLATE, recordInWorker } from '../visualizer/recorder';
+import { MONACO_THEME } from '../monacoTheme';
 import { checkSorted } from '../visualizer/verdict';
 import css from './SortVisualizer.module.css';
 
@@ -230,7 +231,7 @@ export function SortVisualizer() {
           <Editor
             height="100%"
             language="javascript"
-            theme="vs-dark"
+            theme={MONACO_THEME}
             path="customSort.js"
             value={code}
             onChange={(value) => setCode(value ?? '')}

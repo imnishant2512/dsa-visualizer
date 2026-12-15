@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useId, useMemo } from 'react';
 import { KIND_LABEL, colorForKind, textOnKind, type VisualKind } from './stepKinds';
 import styles from './RunBar.module.css';
 
@@ -145,6 +145,8 @@ export function RunBar({
   const currentKind = cursor >= 0 ? stepKinds?.[cursor] : undefined;
 
   const ticks = useMemo(() => buildTicks(stepKinds, cursor), [stepKinds, cursor]);
+  // Unique per instance: two run bars on one page must not share an id.
+  const speedLabelId = useId();
 
   // Slider space is 0..totalSteps, where 0 is "before the first step" — one
   // position wider than the cursor's own -1..totalSteps-1, so that the readout
@@ -212,11 +214,11 @@ export function RunBar({
         </div>
 
         <div className={styles.speed}>
-          <span className={styles.zoneLabel} id="runbar-speed-label">
+          <span className={styles.zoneLabel} id={speedLabelId}>
             Speed
           </span>
           <div className={styles.speedRow}>
-            <div className={styles.segmented} role="group" aria-labelledby="runbar-speed-label">
+            <div className={styles.segmented} role="group" aria-labelledby={speedLabelId}>
               {SPEED_PRESETS.map((preset) => (
                 <button
                   type="button"

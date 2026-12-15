@@ -44,11 +44,11 @@
 }
 
 .empty {
-  background: #262322;
+  background: var(--grid-empty);
 }
 
 .wall {
-  background: #5a5350;
+  background: var(--grid-wall);
 }
 
 .weight {
