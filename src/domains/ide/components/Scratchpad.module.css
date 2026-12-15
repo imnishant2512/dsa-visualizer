@@ -10,7 +10,7 @@
      renders outside one. */
   flex: 1;
   min-height: 520px;
-  border: 1px solid var(--border);
+  border: 2px solid var(--rule);
   border-radius: var(--radius);
   overflow: hidden;
   background: var(--bg-sunken);
@@ -23,7 +23,7 @@
   flex-wrap: wrap;
   padding: 12px 24px;
   background: var(--bg-raised);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--hairline);
   gap: 12px;
 }
 
@@ -35,25 +35,30 @@
 .select {
   padding: 8px 12px;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
+  border: 2px solid var(--border-strong);
   background: var(--bg-sunken);
   color: var(--text);
   font-size: 14px;
 }
 
+/* The design's control: 2px border, heavy uppercase label, 44px target. */
 .runBtn,
 .secondaryBtn {
-  padding: 8px 16px;
+  min-height: 44px;
+  padding: 9px 16px;
   border-radius: var(--radius-sm);
-  border: 1px solid transparent;
-  font-weight: 600;
-  font-size: 14px;
+  border: 2px solid transparent;
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: left;
   cursor: pointer;
-  transition: opacity 0.15s ease;
 }
 
 .runBtn {
   background: var(--accent-fill);
+  border-color: var(--accent-fill);
   /* Was a dark navy picked for the old sky-blue accent; on vermillion it sat
      at the edge of legibility. The accent's text colour is the light one. */
   color: var(--text);
@@ -65,9 +70,14 @@
   color: var(--text-muted);
 }
 
-.runBtn:hover:not(:disabled),
+.runBtn:hover:not(:disabled) {
+  background: var(--accent-fill-hover);
+  border-color: var(--accent-fill-hover);
+}
+
 .secondaryBtn:hover:not(:disabled) {
-  opacity: 0.85;
+  border-color: var(--accent);
+  color: var(--accent-soft);
 }
 
 .runBtn:disabled,
@@ -121,7 +131,7 @@
   flex-direction: column;
   min-width: 0;
   min-height: 0;
-  border-right: 1px solid var(--border);
+  border-right: 1px solid var(--hairline);
 }
 
 .rightPanel {
@@ -133,17 +143,32 @@
   background: var(--bg-sunken);
 }
 
+/* Pane labels read like every other zone label: small, heavy, uppercase. */
 .header {
   display: flex;
   align-items: baseline;
   gap: 12px;
   padding: 8px 16px;
-  font-weight: 600;
-  font-size: 13px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   background: var(--bg-raised);
-  border-bottom: 1px solid var(--border);
-  color: var(--text-muted);
+  border-bottom: 1px solid var(--hairline);
+  color: var(--text-faint);
+}
+
+/* A filename or a reading is a value, not a label: mono, in its own case. */
+.filename,
+.meta {
   font-family: var(--mono);
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.filename {
+  color: var(--text-muted);
 }
 
 .meta {
@@ -155,7 +180,7 @@
 .inputSection {
   display: flex;
   flex-direction: column;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--hairline);
 }
 
 .inputArea {
@@ -208,7 +233,7 @@
 
   .editorSection {
     border-right: none;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--hairline);
     min-height: 320px;
   }
 
