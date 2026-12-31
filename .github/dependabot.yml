@@ -18,6 +18,16 @@ updates:
       runtime:
         dependency-type: production
         update-types: [minor, patch]
+    ignore:
+      # @types/node tracks the Node major in .nvmrc (24). Bump the two
+      # together, by hand, when the project moves to a new Node major.
+      - dependency-name: '@types/node'
+        versions: ['>=25']
+      # TypeScript 7 is the native-compiler rewrite. typescript-eslint
+      # (8.79) peers on typescript <6.1, so npm ci fails. Remove this once
+      # typescript-eslint widens that range.
+      - dependency-name: typescript
+        versions: ['>=7']
 
   - package-ecosystem: github-actions
     directory: /
