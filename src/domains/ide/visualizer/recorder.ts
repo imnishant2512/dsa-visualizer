@@ -159,10 +159,22 @@ export function recordInWorker(code: string, values: number[]): Promise<RecordRe
     return Promise.resolve(recordSort(code, values, STEP_CAP));
   }
 
+  // An error reaching this wrapper is the compiled sandbox's, not the user's:
+  // `recordSort` catches everything their code throws. See browserExecutor.ts.
   const source = `
     self.onmessage = function (event) {
-      var record = ${recordSort.toString()};
-      self.postMessage(record(event.data.code, event.data.values, event.data.cap));
+      try {
+        var record = ${recordSort.toString()};
+        self.postMessage(record(event.data.code, event.data.values, event.data.cap));
+      } catch (err) {
+        var message = err && err.message ? err.message : String(err);
+        self.postMessage({
+          ok: false,
+          error: err && err.name === 'ReferenceError'
+            ? 'Sandbox build error: ' + message
+            : 'The sandbox failed: ' + message,
+        });
+      }
     };
   `;
   const url = URL.createObjectURL(new Blob([source], { type: 'text/javascript' }));

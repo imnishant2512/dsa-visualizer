@@ -1,8 +1,10 @@
-import { NODE_RADIUS, balanceOf, layoutTree } from '../layout';
+import { NODE_RADIUS, balanceOf, heightOf, layoutTree } from '../layout';
 import type { TreeState, TreeStep } from '../types';
 import styles from './TreeSvg.module.css';
 
 interface TreeSvgProps {
+  /** What kind of tree this is, for the accessible name: "AVL tree". */
+  modeLabel: string;
   state: TreeState;
   currentStep: TreeStep | null;
   /** AVL work turns on the balance factor, so it is shown while that runs. */
@@ -13,7 +15,13 @@ interface TreeSvgProps {
 
 type Point = { x: number; y: number };
 
-export function TreeSvg({ state, currentStep, showBalance = false, zoom = 1 }: TreeSvgProps) {
+export function TreeSvg({
+  modeLabel,
+  state,
+  currentStep,
+  showBalance = false,
+  zoom = 1,
+}: TreeSvgProps) {
   const layout = layoutTree(state);
   const comparing = currentStep?.kind === 'compare' ? currentStep.id : null;
   const visitedSet = new Set(state.visited);
@@ -37,6 +45,9 @@ export function TreeSvg({ state, currentStep, showBalance = false, zoom = 1 }: T
     return styles.node;
   };
 
+  const nodeCount = Object.keys(state.nodes).length;
+  const label = `${modeLabel} with ${nodeCount} node${nodeCount === 1 ? '' : 's'}, height ${heightOf(state, state.rootId)}`;
+
   const height = Math.max(layout.height, 120);
   const width = Math.max(layout.width, 320);
 
@@ -52,7 +63,7 @@ export function TreeSvg({ state, currentStep, showBalance = false, zoom = 1 }: T
         width={width * zoom}
         height={height * zoom}
         role="img"
-        aria-label="Tree diagram"
+        aria-label={label}
       >
         {/* Edges first so nodes paint over them. */}
         {Object.entries(state.nodes).map(([id, node]) =>
