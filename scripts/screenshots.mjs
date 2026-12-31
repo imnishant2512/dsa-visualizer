@@ -23,14 +23,14 @@ async function scrubTo(page, fraction, nth = 0) {
 
 const SHOTS = [
   {
-    file: 'img/sorting-race.jpg',
+    file: 'docs/screenshots/sorting-race.jpg',
     async setup(page) {
       await page.goto('/sorting?algo=quick&size=40&shape=random&seed=2024&vs=merge');
       await scrubTo(page, 0.42);
     },
   },
   {
-    file: 'img/pathfinding.jpg',
+    file: 'docs/screenshots/pathfinding.jpg',
     async setup(page) {
       await page.goto('/pathfinding');
       await page.getByRole('button', { name: 'Edit' }).click();
@@ -40,7 +40,7 @@ const SHOTS = [
     },
   },
   {
-    file: 'img/trees.jpg',
+    file: 'docs/screenshots/trees.jpg',
     async setup(page) {
       await page.goto('/trees');
       await page.getByRole('button', { name: 'In-order' }).click();

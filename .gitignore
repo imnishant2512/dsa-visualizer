@@ -19,3 +19,11 @@ blob-report
 
 # Coverage reports from npm run test:coverage.
 coverage
+
+# AI-agent skills that the Firebase CLI offers to install (`firebase init`).
+# They are per-developer tooling, not part of the app. Claude Code's local
+# permissions file is per-developer too.
+.agents/
+.claude/skills/
+.claude/settings.local.json
+skills-lock.json

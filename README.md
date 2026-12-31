@@ -12,15 +12,15 @@ Every visualization runs on the same replay engine: an algorithm emits discrete,
 
 **Race mode** — two algorithms, one array, one clock. Each run is 42% of the way through, and the strip shows how far apart they are:
 
-![Quick sort racing merge sort on an identical array](img/sorting-race.jpg)
+![Quick sort racing merge sort on an identical array](docs/screenshots/sorting-race.jpg)
 
 **Pathfinding** — A\* working through a rooms-and-doors maze, each step narrated:
 
-![A* searching a rooms-and-doors maze](img/pathfinding.jpg)
+![A* searching a rooms-and-doors maze](docs/screenshots/pathfinding.jpg)
 
 **Interactive structures** — operations run against a live tree and land in an undoable history:
 
-![An in-order traversal part-way through a binary search tree](img/trees.jpg)
+![An in-order traversal part-way through a binary search tree](docs/screenshots/trees.jpg)
 
 ## What's in it
 
@@ -91,7 +91,8 @@ src/
   app/                Router (one lazy chunk per domain), layout, landing,
                       404 and error pages
 e2e/                  Playwright suite against the production build
-scripts/              README screenshots, release notes
+scripts/              regenerates the README screenshots; drafts release notes
+docs/screenshots/     the README images (npm run screenshots)
 ```
 
 A domain supplies three things and gets the whole player for free:
