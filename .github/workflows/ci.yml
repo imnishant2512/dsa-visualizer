@@ -51,6 +51,13 @@ jobs:
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=high
 
+      # Dev tools never ship, but they run on every contributor's machine.
+      # GHSA-p4f5-76q4-ffq7, a Vite dev-server RCE, sat on main unnoticed
+      # because the audit above skips dev dependencies. Critical only, so a
+      # moderate advisory in a linter's glob matcher doesn't block a deploy.
+      - name: Audit all dependencies for critical advisories
+        run: npm audit --audit-level=critical
+
       - name: Unit and component tests, with coverage thresholds
         run: npm run test:coverage
 
