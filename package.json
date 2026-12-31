@@ -28,7 +28,7 @@
     "screenshots": "node scripts/screenshots.mjs"
   },
   "dependencies": {
-    "@fontsource/archivo": "^5.3.0",
+    "@fontsource/archivo": "^6.0.1",
     "@monaco-editor/react": "^4.7.0",
     "monaco-editor": "^0.57.0",
     "react": "^19.3.1",
